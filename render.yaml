@@ -1,0 +1,86 @@
+# render.yaml — Deploy all backend services to Render.com
+# Run: connect your GitHub repo to Render and use this file
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  # ── MCP Library Server ────────────────────────────────────────────────────
+  - type: web
+    name: campus-mcp-library
+    runtime: node
+    rootDir: backend/mcp-library
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+    plan: free
+
+  # ── MCP Cafeteria Server ──────────────────────────────────────────────────
+  - type: web
+    name: campus-mcp-cafeteria
+    runtime: node
+    rootDir: backend/mcp-cafeteria
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+    plan: free
+
+  # ── MCP Events Server ─────────────────────────────────────────────────────
+  - type: web
+    name: campus-mcp-events
+    runtime: node
+    rootDir: backend/mcp-events
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+    plan: free
+
+  # ── MCP Academics Server ──────────────────────────────────────────────────
+  - type: web
+    name: campus-mcp-academics
+    runtime: node
+    rootDir: backend/mcp-academics
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+    plan: free
+
+  # ── API Gateway ───────────────────────────────────────────────────────────
+  - type: web
+    name: campus-gateway
+    runtime: node
+    rootDir: backend/gateway
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ANTHROPIC_API_KEY
+        sync: false          # Set this manually in Render dashboard
+      - key: MCP_LIBRARY_URL
+        fromService:
+          name: campus-mcp-library
+          type: web
+          property: host
+      - key: MCP_CAFETERIA_URL
+        fromService:
+          name: campus-mcp-cafeteria
+          type: web
+          property: host
+      - key: MCP_EVENTS_URL
+        fromService:
+          name: campus-mcp-events
+          type: web
+          property: host
+      - key: MCP_ACADEMICS_URL
+        fromService:
+          name: campus-mcp-academics
+          type: web
+          property: host
+    plan: free

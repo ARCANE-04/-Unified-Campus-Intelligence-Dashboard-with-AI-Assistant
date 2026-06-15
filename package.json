@@ -1,0 +1,20 @@
+{
+  "name": "campus-dashboard-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MARS Open Projects 2026 — Unified Campus Intelligence Dashboard",
+  "scripts": {
+    "install:all": "npm --prefix backend/mcp-library install && npm --prefix backend/mcp-cafeteria install && npm --prefix backend/mcp-events install && npm --prefix backend/mcp-academics install && npm --prefix backend/gateway install && npm --prefix frontend install",
+    "start:library": "npm --prefix backend/mcp-library start",
+    "start:cafeteria": "npm --prefix backend/mcp-cafeteria start",
+    "start:events": "npm --prefix backend/mcp-events start",
+    "start:academics": "npm --prefix backend/mcp-academics start",
+    "start:gateway": "npm --prefix backend/gateway start",
+    "start:frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -n LIB,CAF,EVT,ACAD,GW,UI -c blue,yellow,magenta,cyan,green,white \"npm run start:library\" \"npm run start:cafeteria\" \"npm run start:events\" \"npm run start:academics\" \"npm run start:gateway\" \"npm run start:frontend\"",
+    "build:frontend": "npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
